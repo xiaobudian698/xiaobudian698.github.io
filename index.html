@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顺羽菜谱【北京餐饮行业外部服务商支出及占比分析报告】</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #1c2128;
+            --border-color: #30363d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-red: #f85149;
+            --accent-green: #3fb950;
+            --accent-blue: #58a6ff;
+            --accent-yellow: #d29922;
+            --accent-purple: #bc8cff;
+            --accent-orange: #e8873a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Cover */
+        .cover {
+            text-align: center;
+            padding: 80px 30px 60px;
+            background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 50px;
+        }
+
+        .cover h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #58a6ff, #bc8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cover .subtitle {
+            font-size: 1.15em;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .cover .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .cover .meta-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 0.9em;
+        }
+
+        .cover .meta-label {
+            color: var(--text-secondary);
+            font-size: 0.8em;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .cover .meta-value {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            width: 8px;
+            height: 24px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .subsection-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 30px 0 15px;
+            color: var(--accent-blue);
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            font-size: 0.95em;
+        }
+
+        .highlight {
+            color: var(--accent-yellow);
+            font-weight: 600;
+        }
+
+        .highlight-red {
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .highlight-green {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .kpi-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .kpi-value.red { color: var(--accent-red); }
+        .kpi-value.blue { color: var(--accent-blue); }
+        .kpi-value.green { color: var(--accent-green); }
+        .kpi-value.yellow { color: var(--accent-yellow); }
+        .kpi-value.purple { color: var(--accent-purple); }
+        .kpi-value.orange { color: var(--accent-orange); }
+
+        .kpi-label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        .kpi-sub {
+            font-size: 0.75em;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        thead {
+            background: var(--bg-secondary);
+        }
+
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-blue);
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tbody tr:hover {
+            background: rgba(88, 166, 255, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total-row {
+            background: rgba(210, 153, 34, 0.08) !important;
+            font-weight: 600;
+        }
+
+        .total-row td {
+            border-top: 2px solid var(--accent-yellow);
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .tag-high { background: rgba(248, 81, 73, 0.15); color: var(--accent-red); }
+        .tag-mid { background: rgba(210, 153, 34, 0.15); color: var(--accent-yellow); }
+        .tag-low { background: rgba(63, 185, 80, 0.15); color: var(--accent-green); }
+
+        /* Chart containers */
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .chart-title {
+            font-size: 1.05em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 380px;
+        }
+
+        .chart-wrapper-sm {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-box.warning {
+            border-left-color: var(--accent-yellow);
+        }
+
+        .info-box.danger {
+            border-left-color: var(--accent-red);
+        }
+
+        .info-box.success {
+            border-left-color: var(--accent-green);
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        /* Opportunity cards */
+        .opp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .opp-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .opp-card.c1::before { background: var(--accent-red); }
+        .opp-card.c2::before { background: var(--accent-green); }
+        .opp-card.c3::before { background: var(--accent-blue); }
+        .opp-card.c4::before { background: var(--accent-yellow); }
+        .opp-card.c5::before { background: var(--accent-purple); }
+        .opp-card.c6::before { background: var(--accent-orange); }
+
+        .opp-card-title {
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .opp-card-body {
+            padding-left: 10px;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        .opp-card-body strong {
+            color: var(--text-primary);
+        }
+
+        /* Trend timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 25px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 2px solid var(--bg-primary);
+        }
+
+        .timeline-item.warning::before { background: var(--accent-yellow); }
+        .timeline-item.success::before { background: var(--accent-green); }
+        .timeline-item.danger::before { background: var(--accent-red); }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .timeline-body {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+        }
+
+        .source-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        .source-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .source-list li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .source-list li::before {
+            content: '▪';
+            position: absolute;
+            left: 5px;
+            color: var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 20px 15px; }
+            .cover h1 { font-size: 1.6em; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+    <h1>北京市餐饮行业外部服务商支出及占比分析报告</h1>
+    <div class="subtitle">顺羽菜谱|美食摄影|菜谱制作|数据分析</div>
+    <div class="subtitle">按产业链分类统计 · 含趋势预测与机会分析</div>
+    <div class="meta">
+        <div class="meta-item">
+            <span class="meta-label">报告周期</span>
+            <span class="meta-value">2024–2025年（基准年2025）</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">预测区间</span>
+            <span class="meta-value">2026–2027年</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">数据来源</span>
+            <span class="meta-value">统计局/行业协会/上市公司财报</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">编制日期</span>
+            <span class="meta-value">2026年11月</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ===================== 摘要 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>报告摘要</div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-value blue">~1,280<span style="font-size:0.6em">亿</span></div>
+            <div class="kpi-label">2025年北京餐饮收入（估）</div>
+            <div class="kpi-sub">2024年实绩1,273.9亿</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value red">13万+</div>
+            <div class="kpi-label">餐饮服务单位数量</div>
+            <div class="kpi-sub">2025年突破历史新高</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value yellow">~520<span style="font-size:0.6em">亿</span></div>
+            <div class="kpi-label">外部服务商总支出（估）</div>
+            <div class="kpi-sub">占餐饮收入约40.6%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value green">2.8<span style="font-size:0.6em">万亿</span></div>
+            <div class="kpi-label">全国餐饮供应链市场</div>
+            <div class="kpi-sub">2025年同比+8.5%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value purple">~32%</div>
+            <div class="kpi-label">外卖占餐饮收入比重</div>
+            <div class="kpi-sub">行业渗透率持续提升</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value orange">8.83%</div>
+            <div class="kpi-label">行业总利润率（2025）</div>
+            <div class="kpi-sub">较2024年显著回升</div>
+        </div>
+    </div>
+
+    <p>
+        本报告以<span class="highlight">北京市统计局</span>、<span class="highlight">中国饭店协会</span>、<span class="highlight">红餐产业研究院</span>、<span class="highlight">美团财报</span>等公开数据为基准，
+        结合行业研究报告，对北京餐饮行业在各外部服务商环节的支出进行系统量化分析。
+        报告将外部服务商按<span class="highlight">六大产业链环节</span>分类统计，涵盖食材供应链、外卖及配送平台、数字化SaaS、
+        营销及本地生活平台、支付金融服务、合规与配套服务，并在此基础上预测2026–2027年趋势与机会方向。
+    </p>
+</div>
+
+<!-- ===================== 一、行业总体概况 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>一、北京餐饮行业总体概况</div>
+
+    <div class="subsection-title">1.1 市场规模与门店数量</div>
+
+    <p>
+        根据北京市统计局数据，<span class="highlight">2024年全年北京餐饮业实现收入1,273.9亿元</span>。
+        2025年1–7月实现餐饮收入792.0亿元，同比下降3.6%，全年收入预计在<span class="highlight">1,250–1,300亿元</span>区间，与上年基本持平或微降。
+        与此同时，北京市餐饮服务单位在2025年突破<span class="highlight">13万家</span>，创历史新高，全年引进601家餐饮品牌首店，占全市首店总数的56%。
+        其中连锁餐饮门店近4万家，连锁化率约<span class="highlight">30%</span>，高于全国23%的平均水平。
+    </p>
+
+    <div class="info-box">
+        <div class="info-box-title">关键背景</div>
+        <p>
+            2025年北京限额以上住宿和餐饮业前三季度实现营业收入1,128.3亿元，利润总额19.5亿元。
+            上半年利润一度骤降67%，但下半年在文旅消费带动下显著回暖，行业总利润率回升至<span class="highlight-green">8.83%</span>，
+            "营收减少、利润减少"的品牌占比从59.3%降至22.6%，整体盈利能力改善明显。
+        </p>
+    </div>
+
+    <div class="subsection-title">1.2 餐饮成本结构总览</div>
+
+    <p>
+        根据红餐产业研究院《2025中国餐饮产业生态白皮书》，餐饮行业整体成本结构如下：
+    </p>
+
+    <div class="chart-container">
+        <div class="chart-title">餐饮行业成本结构占比（全国基准）</div>
+        <div class="chart-wrapper-sm">
+            <canvas id="costStructureChart"></canvas>
+        </div>
+    </div>
+
+    <p>
+        其中，<span class="highlight-red">食材成本占比约40%</span>且呈上升趋势（源于供应链价值上移及半成品使用增加），
+        <span class="highlight">人力成本占25%</span>（因技术应用和灵活用工有所下降），
+        <span class="highlight">房租占20%</span>（因选址策略改变有所下降），
+        <span class="highlight">营销成本占8%</span>（因市场竞争加剧而上升），
+        研发成本占5%，水电燃气等能源成本约5%–10%，税费约5%。
+    </p>
+    <p>
+        在上述成本中，可归类为"外部服务商支出"的环节包括：食材采购及供应链服务、外卖平台佣金及配送、数字化SaaS订阅、
+        营销推广及本地生活平台费用、支付手续费、合规检测与配套服务（环保、消杀、消防等）。
+        <strong>不含内部人力工资、自有物业房租及内部管理费用。</strong>
+    </p>
+</div>
+
+<!-- ===================== 二、外部服务商支出分类统计 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>二、外部服务商支出分类统计（按产业链环节）</div>
+
+    <p>
+        以下按<span class="highlight">六大产业链环节</span>对北京餐饮行业2025年外部服务商支出进行量化估算。
+        估算基准：北京餐饮收入约1,280亿元，其中外卖收入约占32%（约410亿元），堂食及其他收入约870亿元。
+        各环节支出根据行业平均费率、渗透率及公开数据综合推算。
+    </p>
+
+    <!-- 总览表 -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>产业链环节</th>
+                    <th>主要服务商/平台</th>
+                    <th class="num">估算支出（亿元）</th>
+                    <th class="num">占餐饮收入比</th>
+                    <th class="num">占外部服务商总支出比</th>
+                    <th>支出强度</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>① 食材供应链</strong></td>
+                    <td>蜀海供应链、望家欢、鲜生活、美菜网、快驴、中央厨房/净菜加工商</td>
+                    <td class="num">~350</td>
+                    <td class="num">27.3%</td>
+                    <td class="num">67.3%</td>
+                    <td><span class="tag tag-high">高</span></td>
+                </tr>
+                <tr>
+                    <td><strong>② 外卖及配送平台</strong></td>
+                    <td>美团外卖、饿了么、京东外卖、达达/顺丰同城</td>
+                    <td class="num">~82</td>
+                    <td class="num">6.4%</td>
+                    <td class="num">15.8%</td>
+                    <td><span class="tag tag-high">高</span></td>
+                </tr>
+                <tr>
+                    <td><strong>③ 营销及本地生活平台</strong></td>
+                    <td>抖音本地生活、大众点评/美团到店、小红书、快手</td>
+                    <td class="num">~45</td>
+                    <td class="num">3.5%</td>
+                    <td class="num">8.7%</td>
+                    <td><span class="tag tag-mid">中</span></td>
+                </tr>
+                <tr>
+                    <td><strong>④ 数字化SaaS及IT服务</strong></td>
+                    <td>客如云、美团收银、哗啦啦、美味不用等、再惠</td>
+                    <td class="num">~18</td>
+                    <td class="num">1.4%</td>
+                    <td class="num">3.5%</td>
+                    <td><span class="tag tag-low">低</span></td>
+                </tr>
+                <tr>
+                    <td><strong>⑤ 支付金融服务</strong></td>
+                    <td>微信支付、支付宝、银联/云闪付、聚合支付商</td>
+                    <td class="num">~12</td>
+                    <td class="num">0.9%</td>
+                    <td class="num">2.3%</td>
+                    <td><span class="tag tag-low">低</span></td>
+                </tr>
+                <tr>
+                    <td><strong>⑥ 合规与配套服务</strong></td>
+                    <td>食品安全检测、虫害消杀、消防维保、垃圾处理、装修设计、设备维保</td>
+                    <td class="num">~15</td>
+                    <td class="num">1.2%</td>
+                    <td class="num">2.9%</td>
+                    <td><span class="tag tag-low">低</span></td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>合计</strong></td>
+                    <td>—</td>
+                    <td class="num"><strong>~522</strong></td>
+                    <td class="num"><strong>40.8%</strong></td>
+                    <td class="num"><strong>100%</strong></td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">各环节外部服务商支出占比</div>
+        <div class="chart-wrapper">
+            <canvas id="expenditurePieChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 2.1 食材供应链 -->
+    <div class="subsection-title">2.1 食材供应链服务</div>
+
+    <div class="info-box">
+        <div class="info-box-title">核心数据</div>
+        <p>
+            全国餐饮供应链市场规模2025年约<span class="highlight">2.8万亿元</span>（同比+8.5%），2026年有望达3万亿元。
+            有中央厨房的连锁餐饮企业食材成本占比平均<span class="highlight-green">32%</span>，无中央厨房分散采购的为<span class="highlight-red">41%</span>，差距9个百分点。
+            通过集采平台统一采购，主要食材采购成本平均下降<span class="highlight-green">8%–15%</span>。
+            预制菜2025年市场规模达<span class="highlight">6,173亿元</span>，同比增长27.3%。
+        </p>
+    </div>
+
+    <p>
+        <strong>北京市场估算逻辑：</strong>北京餐饮收入约1,280亿元，食材成本综合占比按全国均值偏低的<span class="highlight">35%</span>计算
+        （北京连锁化率高、集中采购比例大），食材采购总规模约<span class="highlight">448亿元</span>。
+        其中通过第三方供应链服务商（含集采平台、净菜加工、中央厨房外包、预制菜采购）的比例约<span class="highlight">78%</span>，
+        即第三方食材供应链服务支出约<span class="highlight">350亿元</span>。剩余22%为餐厅自采（主要为小型独立餐厅）。
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>细分环节</th>
+                    <th>主要服务商</th>
+                    <th class="num">估算支出（亿元）</th>
+                    <th class="num">占供应链支出比</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>食材集采/B2B采购平台</td>
+                    <td>美菜网、快驴进货、望家欢、宋小菜</td>
+                    <td class="num">~130</td>
+                    <td class="num">37.1%</td>
+                </tr>
+                <tr>
+                    <td>中央厨房/净菜加工</td>
+                    <td>蜀海供应链、鲜生活、千味央厨、三全/思念B2B</td>
+                    <td class="num">~110</td>
+                    <td class="num">31.4%</td>
+                </tr>
+                <tr>
+                    <td>预制菜/半成品采购</td>
+                    <td>味知香、安井、千味央厨、澄明食品等</td>
+                    <td class="num">~70</td>
+                    <td class="num">20.0%</td>
+                </tr>
+                <tr>
+                    <td>冷链物流配送</td>
+                    <td>顺丰冷链、京东冷链、华鼎冷链、邮政冷链</td>
+                    <td class="num">~40</td>
+                    <td class="num">11.5%</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>小计</strong></td>
+                    <td>—</td>
+                    <td class="num"><strong>~350</strong></td>
+                    <td class="num"><strong>100%</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2.2 外卖及配送 -->
+    <div class="subsection-title">2.2 外卖及配送平台服务</div>
+
+    <div class="info-box warning">
+        <div class="info-box-title">核心数据</div>
+        <p>
+            2025年中国外卖市场规模突破<span class="highlight">1.8万亿元</span>，占餐饮收入比重升至<span class="highlight">32%</span>。
+            美团外卖GTV市场份额稳定在<span class="highlight">60%以上</span>（按订单量美团50%、阿里系42%、京东8%）。
+            美团技术服务费（佣金）为<span class="highlight">6%–8%</span>，加上履约配送费综合费率约<span class="highlight-red">18%–25%</span>。
+            44.6%的连锁企业外卖订单占比超30%，17.4%的企业超50%。
+        </p>
+    </div>
+
+    <p>
+        <strong>北京市场估算逻辑：</strong>北京餐饮收入1,280亿元 × 外卖占比32% = 外卖GTV约<span class="highlight">410亿元</span>。
+        商家实际承担的平台佣金+配送费综合费率按均值<span class="highlight">20%</span>计算（技术服务费6%–8%+履约服务费12%–15%），
+        外卖平台相关支出约<span class="highlight">82亿元</span>。
+        其中美团占比约65%（~53亿）、饿了么约22%（~18亿）、京东外卖约8%（~7亿）、其他约5%（~4亿）。
+    </p>
+
+    <div class="chart-container">
+        <div class="chart-title">外卖平台支出分布（北京·2025估算）</div>
+        <div class="chart-wrapper-sm">
+            <canvas id="deliveryChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 2.3 营销及本地生活 -->
+    <div class="subsection-title">2.3 营销及本地生活平台服务</div>
+
+    <p>
+        <strong>北京市场估算逻辑：</strong>餐饮行业营销成本占营收约<span class="highlight">8%</span>，即总营销支出约102亿元。
+        其中线上营销（本地生活平台佣金+广告投放+达人探店+代运营）占约44%，即<span class="highlight">~45亿元</span>。
+        线下营销（传单、户外广告、促销活动等）约57亿元不计入外部服务商支出。
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>细分环节</th>
+                    <th>主要平台/服务商</th>
+                    <th class="num">估算支出（亿元）</th>
+                    <th class="num">占比</th>
+                    <th>费率说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>到店团购佣金</td>
+                    <td>抖音本地生活、美团到店/大众点评</td>
+                    <td class="num">~20</td>
+                    <td class="num">44.4%</td>
+                    <td>抖音抽佣3%–8%，美团到店5%–12%</td>
+                </tr>
+                <tr>
+                    <td>信息流广告/CPC投放</td>
+                    <td>抖音、美团广告、小红书</td>
+                    <td class="num">~12</td>
+                    <td class="num">26.7%</td>
+                    <td>CPC 10–30元/次，日预算200–1000元起</td>
+                </tr>
+                <tr>
+                    <td>达人探店/KOL合作</td>
+                    <td>抖音/小红书达人、MCN机构</td>
+                    <td class="num">~8</td>
+                    <td class="num">17.8%</td>
+                    <td>万粉达人500–2000元/条，十万粉5000–20000元/条</td>
+                </tr>
+                <tr>
+                    <td>代运营/营销策划</td>
+                    <td>再惠、食亨、其他代运营公司</td>
+                    <td class="num">~5</td>
+                    <td class="num">11.1%</td>
+                    <td>月费3000–15000元/店</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>小计</strong></td>
+                    <td>—</td>
+                    <td class="num"><strong>~45</strong></td>
+                    <td class="num"><strong>100%</strong></td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-box">
+        <div class="info-box-title">抖音本地生活关键数据</div>
+        <p>
+            2025年三季度抖音本地生活GTV同比增长60%，达2,600亿元。全年目标8,000亿元，预计2026年冲击万亿。
+            抖音餐饮商家抽佣一般为<span class="highlight">3%–8%</span>，商家体量越大佣金点越低。区域大客户（CKA）占比从30%升至35%–40%。
+            抖音已整合"线索广告"进入本地生活板块，占本地生活广告收入约<span class="highlight">70%</span>。
+        </p>
+    </div>
+
+    <!-- 2.4 数字化SaaS -->
+    <div class="subsection-title">2.4 数字化SaaS及IT服务</div>
+
+    <div class="info-box">
+        <div class="info-box-title">核心数据</div>
+        <p>
+            2024年中国餐饮连锁数字化管理解决方案行业市场规模达<span class="highlight">186.5亿元</span>，同比增长21.9%。
+            第一梯队SaaS厂商：美团收银（综合规模第一）、客如云（阿里生态，累计服务181万商家）、哗啦啦、美味不用等。
+            客如云2025年发布AI五大智能体，推出"千商万店"计划。SaaS订阅费通常为<span class="highlight">2000–8000元/年/店</span>。
+        </p>
+    </div>
+
+    <p>
+        <strong>北京市场估算逻辑：</strong>北京13万家餐饮门店中，使用数字化SaaS系统的门店约<span class="highlight">9万家</span>
+        （渗透率约70%，高于全国平均）。按年均SaaS+硬件+IT服务支出<span class="highlight">20,000元/店</span>计算，
+        总支出约<span class="highlight">18亿元</span>。其中：
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>细分环节</th>
+                    <th>主要服务商</th>
+                    <th class="num">估算支出（亿元）</th>
+                    <th class="num">占比</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>收银/POS系统+SaaS订阅</td>
+                    <td>美团收银、客如云、哗啦啦</td>
+                    <td class="num">~9</td>
+                    <td class="num">50.0%</td>
+                </tr>
+                <tr>
+                    <td>智能硬件设备（POS机、KDS屏等）</td>
+                    <td>客如云OnPOS、美团智能终端</td>
+                    <td class="num">~4</td>
+                    <td class="num">22.2%</td>
+                </tr>
+                <tr>
+                    <td>会员/CRM/营销自动化</td>
+                    <td>美味不用等、微盟、有赞</td>
+                    <td class="num">~3</td>
+                    <td class="num">16.7%</td>
+                </tr>
+                <tr>
+                    <td>数据分析/AI工具</td>
+                    <td>客如云AI智能体、再惠AI方案</td>
+                    <td class="num">~2</td>
+                    <td class="num">11.1%</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>小计</strong></td>
+                    <td>—</td>
+                    <td class="num"><strong>~18</strong></td>
+                    <td class="num"><strong>100%</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2.5 支付金融服务 -->
+    <div class="subsection-title">2.5 支付金融服务</div>
+
+    <p>
+        <strong>北京市场估算逻辑：</strong>北京餐饮年交易流水约1,280亿元（含外卖GTV）。
+        第三方支付综合费率按<span class="highlight">0.38%–0.6%</span>均值<span class="highlight">0.45%</span>计算（微信/支付宝官方0.6%，聚合支付0.2%–0.38%，
+        餐饮商户因交易量大通常可谈到0.38%），支付手续费支出约<span class="highlight">12亿元</span>。
+        此外，餐饮供应链金融（保理、账期融资）及经营贷利息支出约3–5亿元，但归入金融服务总盘子。
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>支付渠道</th>
+                    <th class="num">费率</th>
+                    <th class="num">估算流水占比</th>
+                    <th class="num">支出（亿元）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>微信支付</td>
+                    <td class="num">0.38%–0.6%</td>
+                    <td class="num">~45%</td>
+                    <td class="num">~5.5</td>
+                </tr>
+                <tr>
+                    <td>支付宝</td>
+                    <td class="num">0.38%–0.6%</td>
+                    <td class="num">~30%</td>
+                    <td class="num">~3.6</td>
+                </tr>
+                <tr>
+                    <td>聚合支付/银行收单</td>
+                    <td class="num">0.2%–0.38%</td>
+                    <td class="num">~20%</td>
+                    <td class="num">~2.2</td>
+                </tr>
+                <tr>
+                    <td>银联/云闪付</td>
+                    <td class="num">0.3%–0.5%</td>
+                    <td class="num">~5%</td>
+                    <td class="num">~0.7</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>合计</strong></td>
+                    <td class="num">—</td>
+                    <td class="num">100%</td>
+                    <td class="num"><strong>~12</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2.6 合规与配套 -->
+    <div class="subsection-title">2.6 合规与配套服务</div>
+
+    <p>
+        <strong>北京市场估算逻辑：</strong>北京13万家餐饮门店，按年均合规与配套服务支出<span class="highlight">11,500元/店</span>计算，
+        总支出约<span class="highlight">15亿元</span>。主要包括：
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>细分环节</th>
+                    <th>主要服务商</th>
+                    <th class="num">估算支出（亿元）</th>
+                    <th class="num">占比</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>食品安全检测</td>
+                    <td>第三方检测机构（SGS、华测等）</td>
+                    <td class="num">~4</td>
+                    <td class="num">26.7%</td>
+                    <td>年检+抽检，单次300–2000元</td>
+                </tr>
+                <tr>
+                    <td>虫害消杀</td>
+                    <td>专业消杀公司</td>
+                    <td class="num">~3</td>
+                    <td class="num">20.0%</td>
+                    <td>月度服务，2000–5000元/月</td>
+                </tr>
+                <tr>
+                    <td>装修设计与施工</td>
+                    <td>餐饮设计公司、装修公司</td>
+                    <td class="num">~4</td>
+                    <td class="num">26.7%</td>
+                    <td>新店装修+老店翻新摊销</td>
+                </tr>
+                <tr>
+                    <td>消防维保</td>
+                    <td>消防工程/维保公司</td>
+                    <td class="num">~1.5</td>
+                    <td class="num">10.0%</td>
+                    <td>年度维保+检测</td>
+                </tr>
+                <tr>
+                    <td>垃圾处理/环保</td>
+                    <td>环卫服务/餐厨垃圾处理企业</td>
+                    <td class="num">~1</td>
+                    <td class="num">6.7%</td>
+                    <td>餐厨垃圾清运费</td>
+                </tr>
+                <tr>
+                    <td>设备维保</td>
+                    <td>厨具维保/制冷维保公司</td>
+                    <td class="num">~1.5</td>
+                    <td class="num">10.0%</td>
+                    <td>厨房设备定期维护</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>小计</strong></td>
+                    <td>—</td>
+                    <td class="num"><strong>~15</strong></td>
+                    <td class="num"><strong>100%</strong></td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===================== 三、支出结构可视化 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>三、支出结构可视化分析</div>
+
+    <div class="chart-container">
+        <div class="chart-title">各环节外部服务商支出金额对比（亿元）</div>
+        <div class="chart-wrapper">
+            <canvas id="expenditureBarChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">六大环节占餐饮总收入的比例</div>
+        <div class="chart-wrapper-sm">
+            <canvas id="revenueShareChart"></canvas>
+        </div>
+    </div>
+
+    <div class="info-box warning">
+        <div class="info-box-title">结构性洞察</div>
+        <p>
+            <strong>食材供应链是最大支出项（67.3%）</strong>，但也是降本空间最大的环节——集中采购可降本8%–15%，
+            中央厨房可缩小食材成本9个百分点。<br>
+            <strong>外卖平台支出排名第二（15.8%）</strong>，综合费率18%–25%对餐饮利润侵蚀显著，
+            但外卖贡献了32%的收入，ROI仍是正回报。<br>
+            <strong>营销支出增速最快</strong>——2024–2025年营销成本占比从约5%升至8%，主要受抖音/小红书等内容营销竞争驱动。<br>
+            <strong>SaaS和支付费率持续下降</strong>——SaaS因竞争激烈价格内卷，支付因政策引导费率走低，对餐饮商户是利好。
+        </p>
+    </div>
+</div>
+
+<!-- ===================== 四、趋势预测 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>四、2026–2027年趋势预测</div>
+
+    <div class="timeline">
+        <div class="timeline-item success">
+            <div class="timeline-title">趋势1：食材供应链向"数智化+柔性化"转型，市场规模突破3万亿</div>
+            <div class="timeline-body">
+                全国餐饮供应链2026年有望达3万亿元（+7.1%），北京市场食材供应链支出预计增长至~380亿元。
+                预制菜市场规模2026年预计达7,490亿元（+21.3%），渗透率持续提升。
+                <strong>关键变化：</strong>供应链从"成本中心"向"价值中心"转变，AI驱动的需求预测、智能补货、动态定价将成为标配。
+                冷链物流市场规模2025年达5,567亿元，新能源冷藏车渗透率已达33.9%，绿色化加速。
+            </div>
+        </div>
+
+        <div class="timeline-item warning">
+            <div class="timeline-title">趋势2：外卖三足鼎立，佣金博弈加剧</div>
+            <div class="timeline-body">
+                美团守住60%+GTV份额但面临京东外卖（免佣金策略）和阿里系（淘宝闪购+饿了么方舟算法）双重夹击。
+                <strong>预计2026–2027年综合佣金率将从18%–25%降至15%–20%</strong>，主要受国家市场监管总局
+                《网络交易平台收费行为合规指南》政策压力及竞争驱动。北京外卖支出预计稳定在~80亿元区间，
+                费率下降但GTV增长形成对冲。京东外卖可能抢占10%–12%份额。
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-title">趋势3：内容营销成为最大增量渠道，抖音本地生活冲击万亿</div>
+            <div class="timeline-body">
+                抖音本地生活2025年GTV目标8,000亿元，2026年预计冲击万亿。
+                <strong>北京餐饮线上营销支出预计从45亿元增至55–60亿元</strong>（年增15%–20%）。
+                小红书、视频号、快手均在加码本地生活。内容营销从"达人探店"向"AI生成内容+直播常态化"演进。
+                大众点评的评价生态仍是决策入口，但流量分配权重向短视频倾斜。
+            </div>
+        </div>
+
+        <div class="timeline-item success">
+            <div class="timeline-title">趋势4：AI+SaaS深度融合，餐饮数字化进入"智能体"时代</div>
+            <div class="timeline-body">
+                客如云2025年发布AI五大智能体（老板助手、营销助手、超级店员、超级IT、智能小ON），
+                标志行业从"工具SaaS"向"AI Agent SaaS"跃迁。
+                <strong>北京SaaS支出预计从18亿元增至22–25亿元</strong>（年增15%–20%），
+                但客单价未必上涨——AI能力成为标配后，基础SaaS可能进一步降价或免费，收入模式转向"按效果付费"。
+                连锁数字化管理解决方案市场2024年已达186.5亿元，年增21.9%。
+            </div>
+        </div>
+
+        <div class="timeline-item success">
+            <div class="timeline-title">趋势5：支付费率持续走低，供应链金融成新增长点</div>
+            <div class="timeline-body">
+                聚合支付已将微信/支付宝费率压至0.2%，<strong>支付手续费支出可能从12亿元降至10亿元以下</strong>。
+                但供应链金融（保理、应收账款融资、账期管理）将填补支付机构的收入缺口——
+                餐饮商户账期通常30–90天，金融服务的渗透率不足20%，是待挖掘的蓝海。
+            </div>
+        </div>
+
+        <div class="timeline-item danger">
+            <div class="timeline-title">趋势6：合规成本上升，食安检测+环保要求趋严</div>
+            <div class="timeline-body">
+                2026年2月国家卫健委发布《食品安全国家标准 预制菜》（征求意见稿），
+                预制菜国标落地后检测需求将大幅增加。
+                北京作为首都，食安监管标准严于全国，<strong>合规支出预计从15亿元增至18–20亿元</strong>（年增15%）。
+                餐厨垃圾处理费、油烟排放监测、能耗管理（碳足迹）将成为新增合规项。
+            </div>
+        </div>
+    </div>
+
+    <!-- 预测总览表 -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>产业链环节</th>
+                    <th class="num">2025年支出（亿）</th>
+                    <th class="num">2026年预测（亿）</th>
+                    <th class="num">2027年预测（亿）</th>
+                    <th class="num">两年CAGR</th>
+                    <th>趋势方向</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>① 食材供应链</td>
+                    <td class="num">~350</td>
+                    <td class="num">~375</td>
+                    <td class="num">~400</td>
+                    <td class="num">+6.9%</td>
+                    <td><span class="tag tag-mid">稳定增长</span></td>
+                </tr>
+                <tr>
+                    <td>② 外卖及配送</td>
+                    <td class="num">~82</td>
+                    <td class="num">~80</td>
+                    <td class="num">~78</td>
+                    <td class="num">-2.5%</td>
+                    <td><span class="tag tag-low">费率下降</span></td>
+                </tr>
+                <tr>
+                    <td>③ 营销及本地生活</td>
+                    <td class="num">~45</td>
+                    <td class="num">~55</td>
+                    <td class="num">~65</td>
+                    <td class="num">+20.3%</td>
+                    <td><span class="tag tag-high">高速增长</span></td>
+                </tr>
+                <tr>
+                    <td>④ 数字化SaaS</td>
+                    <td class="num">~18</td>
+                    <td class="num">~22</td>
+                    <td class="num">~26</td>
+                    <td class="num">+20.1%</td>
+                    <td><span class="tag tag-high">AI驱动增长</span></td>
+                </tr>
+                <tr>
+                    <td>⑤ 支付金融</td>
+                    <td class="num">~12</td>
+                    <td class="num">~11</td>
+                    <td class="num">~10</td>
+                    <td class="num">-8.5%</td>
+                    <td><span class="tag tag-low">费率走低</span></td>
+                </tr>
+                <tr>
+                    <td>⑥ 合规与配套</td>
+                    <td class="num">~15</td>
+                    <td class="num">~18</td>
+                    <td class="num">~21</td>
+                    <td class="num">+18.3%</td>
+                    <td><span class="tag tag-high">监管趋严</span></td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>合计</strong></td>
+                    <td class="num"><strong>~522</strong></td>
+                    <td class="num"><strong>~561</strong></td>
+                    <td class="num"><strong>~600</strong></td>
+                    <td class="num"><strong>+7.2%</strong></td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">2025–2027年各环节支出趋势预测（亿元）</div>
+        <div class="chart-wrapper">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 五、机会分析 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>五、服务商机会分析</div>
+
+    <p>
+        基于以上数据与趋势预测，以下六大方向是未来1–2年北京餐饮服务商市场的核心机会：
+    </p>
+
+    <div class="opp-grid">
+        <div class="opp-card c1">
+            <div class="opp-card-title">机会1：AI驱动的智能供应链</div>
+            <div class="opp-card-body">
+                <strong>市场空间：</strong>北京食材供应链支出350亿，若AI智能补货可再降本5%–8%，对应增量价值17–28亿。<br><br>
+                <strong>切入点：</strong>需求预测+库存管理+智能采购一体化平台，对接连锁餐饮ERP。
+                冷链路径优化AI算法（华鼎冷链2025年359.9万单已是标杆）。<br><br>
+                <strong>目标客户：</strong>连锁品牌（近4万门店）、中型餐饮集团。
+            </div>
+        </div>
+
+        <div class="opp-card c2">
+            <div class="opp-card-title">机会2：预制菜+中央厨房一体化服务</div>
+            <div class="opp-card-body">
+                <strong>市场空间：</strong>预制菜市场2026年达7,490亿，北京餐饮预制菜采购支出约70亿且年增20%+。<br><br>
+                <strong>切入点：</strong>区域型中央厨房共享服务（面向中小连锁）、
+                定制化菜品研发+标准化生产+冷链配送一体化。
+                国标落地后的合规预制菜认证服务。<br><br>
+                <strong>目标客户：</strong>快餐连锁、饮品/小吃品牌、团餐企业。
+            </div>
+        </div>
+
+        <div class="opp-card c3">
+            <div class="opp-card-title">机会3：AI Agent SaaS与门店智能运营</div>
+            <div class="opp-card-body">
+                <strong>市场空间：</strong>北京SaaS支出18亿→26亿（2027），AI能力溢价是核心增长点。<br><br>
+                <strong>切入点：</strong>AI店长助手（排班/订货/定价自动化）、
+                AI营销内容生成（短视频脚本+海报自动生成）、
+                AI客服+私域运营（会员复购自动化）。<br><br>
+                <strong>差异化：</strong>按效果付费模式（GMV分成/增量收入分成），打破传统SaaS年费天花板。
+            </div>
+        </div>
+
+        <div class="opp-card c4">
+            <div class="opp-card-title">机会4：内容营销全链路服务</div>
+            <div class="opp-card-body">
+                <strong>市场空间：</strong>线上营销支出45亿→65亿，年增20%+，是增速最快的环节。<br><br>
+                <strong>切入点：</strong>抖音/小红书/视频号多平台内容代运营+达人匹配+投流优化一站式服务。
+                AI批量生成探店短视频、自动剪辑+分发。
+                <strong>北京特殊性：</strong>首店经济（年601家首店）带来品牌冷启动需求。<br><br>
+                <strong>盈利模式：</strong>服务月费+GMV抽佣+广告投放返点。
+            </div>
+        </div>
+
+        <div class="opp-card c5">
+            <div class="opp-card-title">机会5：餐饮供应链金融</div>
+            <div class="opp-card-body">
+                <strong>市场空间：</strong>支付费率走低后，金融机构/支付机构需新收入来源。
+                北京餐饮年流水1,280亿，账期融资渗透率不足20%。<br><br>
+                <strong>切入点：</strong>基于SaaS交易数据的信用评估+保理融资（账期30–90天）、
+                供应链采购分期付款、门店扩张经营贷。<br><br>
+                <strong>关键壁垒：</strong>数据获取能力（需与SaaS/供应链平台深度绑定）。
+            </div>
+        </div>
+
+        <div class="opp-card c6">
+            <div class="opp-card-title">机会6：合规科技与ESG服务</div>
+            <div class="opp-card-body">
+                <strong>市场空间：</strong>合规支出15亿→21亿，年增18%。预制菜国标+碳排监管双重驱动。<br><br>
+                <strong>切入点：</strong>食品安全快速检测（便携式AI检测设备）、
+                食安合规SaaS（检测报告管理+证照到期提醒+供应商资质审核）、
+                餐厨垃圾减量化方案、油烟/能耗在线监测IoT。<br><br>
+                <strong>政策红利：</strong>北京作为首都，合规标准领先全国，可形成"北京标准"输出模式。
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 六、总结 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>六、总结</div>
+
+    <div class="info-box success">
+        <div class="info-box-title">核心结论</div>
+        <p>
+            <strong>1. 规模与结构：</strong>2025年北京餐饮行业外部服务商总支出约<strong>522亿元</strong>，
+            占餐饮收入的<strong>40.8%</strong>。其中食材供应链占绝对大头（67.3%），外卖平台次之（15.8%），
+            营销（8.7%）、SaaS（3.5%）、合规（2.9%）、支付（2.3%）依次递减。
+        </p>
+        <p>
+            <strong>2. 增长分化：</strong>未来两年增速分化显著——营销（+20.3%）、SaaS（+20.1%）、合规（+18.3%）高增长；
+            食材供应链稳定增长（+6.9%）；外卖佣金（-2.5%）和支付费率（-8.5%）因竞争和政策呈下降趋势。
+            <strong>结构性机会在"增量"环节而非"存量"环节。</strong>
+        </p>
+        <p>
+            <strong>3. 三大核心机会：</strong><br>
+            ① <strong>AI + 供应链</strong>——最大存量市场的降本提效，增量价值空间17–28亿/年；<br>
+            ② <strong>AI Agent SaaS</strong>——从工具到智能体的跃迁，按效果付费打开天花板；<br>
+            ③ <strong>内容营销全链路</strong>——增速最快（年增20%+），首店经济+多平台分发创造持续需求。
+        </p>
+        <p>
+            <strong>4. 北京市场特殊性：</strong>13万家门店+4万连锁门店的规模优势、30%连锁化率高于全国、
+            601家首店/年的品牌冷启动需求、首都合规标准领先全国——
+            <strong>北京是餐饮服务商的"创新试验田"和"标准输出地"</strong>，
+            在北京跑通的模式可向全国复制。
+        </p>
+    </div>
+</div>
+
+<!-- ===================== 数据来源 ===================== -->
+<div class="section">
+    <div class="section-title"><span class="icon"></span>数据来源与说明</div>
+
+    <div class="source-list">
+        <ul>
+            <li>北京市统计局：2024年全年北京餐饮业收入1,273.9亿元；2025年1–7月餐饮收入792.0亿元</li>
+            <li>北京市商务局：2025年全市餐饮服务单位突破13万家，引进601家餐饮品牌首店</li>
+            <li>北京市统计局：2025年前三季度限额以上住宿和餐饮业营业收入1,128.3亿元，利润总额19.5亿元</li>
+            <li>中国饭店协会《2025中国餐饮业年度报告》：2024年全国餐饮收入5.6万亿元，增长5.3%</li>
+            <li>红餐产业研究院《餐饮供应链趋势研究报告2026》：2025年供应链市场规模约2.8万亿，同比+8.5%</li>
+            <li>红餐产业研究院《2025中国餐饮产业生态白皮书》：食材成本占比约40%，人力25%，房租20%，营销8%</li>
+            <li>美团2025年财报：全年收入3,649亿元，外卖GTV市场份额60%+，佣金6%–8%</li>
+            <li>中研普华《2025外卖行业发展现状研究》：外卖市场规模突破1.8万亿，占餐饮收入32%</li>
+            <li>中国连锁经营协会：有中央厨房食材成本32%，无中央厨房41%，集采降本8%–15%</li>
+            <li>2024年中国餐饮连锁数字化管理解决方案市场规模186.5亿元，同比+21.9%</li>
+            <li>中国物流与采购联合会：2024年冷链物流需求3.65亿吨，市场规模5,400亿元；2025年5,567亿元</li>
+            <li>抖音本地生活2025年Q3 GTV同比增长60%，达2,600亿元；全年目标8,000亿元</li>
+            <li>国家市场监管总局《网络交易平台收费行为合规指南》（2025年）</li>
+            <li>艾媒咨询《2024-2025年中国餐饮服务商行业白皮书》</li>
+        </ul>
+    </div>
+
+    <div class="info-box warning">
+        <div class="info-box-title">估算说明</div>
+        <p>
+            本报告支出数据为基于公开数据、行业平均费率及渗透率的<strong>综合估算值</strong>，
+            非精确统计。各环节估算逻辑已在对应章节注明。北京市场的部分数据采用全国均值按比例折算，
+            可能存在一定偏差，仅供方向性参考。实际决策请结合一手调研数据进一步校准。
+        </p>
+    </div>
+</div>
+
+<div class="footer">
+    <p>北京餐饮行业外部服务商支出及占比分析报告 | 编制日期：2026年11月</p>
+    <p>数据截止：2025年全年（部分预测数据延伸至2027年）</p>
+</div>
+
+</div>
+
+<script>
+// Chart.js global defaults
+Chart.defaults.color = '#8b949e';
+Chart.defaults.borderColor = '#30363d';
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+// 1. Cost Structure Chart
+new Chart(document.getElementById('costStructureChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['食材成本 40%', '人力成本 25%', '房租 20%', '营销成本 8%', '研发成本 5%', '能源/其他 2%'],
+        datasets: [{
+            data: [40, 25, 20, 8, 5, 2],
+            backgroundColor: ['#f85149', '#58a6ff', '#d29922', '#bc8cff', '#3fb950', '#8b949e'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'right', labels: { font: { size: 11 } } }
+        }
+    }
+});
+
+// 2. Expenditure Pie Chart
+new Chart(document.getElementById('expenditurePieChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['食材供应链 67.3%', '外卖及配送 15.8%', '营销及本地生活 8.7%', '数字化SaaS 3.5%', '合规与配套 2.9%', '支付金融 2.3%'],
+        datasets: [{
+            data: [350, 82, 45, 18, 15, 12],
+            backgroundColor: ['#f85149', '#e8873a', '#bc8cff', '#58a6ff', '#3fb950', '#d29922'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'right', labels: { font: { size: 12 } } }
+        }
+    }
+});
+
+// 3. Delivery Chart
+new Chart(document.getElementById('deliveryChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['美团 65%', '饿了么 22%', '京东外卖 8%', '其他 5%'],
+        datasets: [{
+            data: [53, 18, 7, 4],
+            backgroundColor: ['#f85149', '#58a6ff', '#3fb950', '#8b949e'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'right', labels: { font: { size: 12 } } }
+        }
+    }
+});
+
+// 4. Expenditure Bar Chart
+new Chart(document.getElementById('expenditureBarChart'), {
+    type: 'bar',
+    data: {
+        labels: ['食材供应链', '外卖及配送', '营销及本地生活', '数字化SaaS', '合规与配套', '支付金融'],
+        datasets: [{
+            label: '支出（亿元）',
+            data: [350, 82, 45, 18, 15, 12],
+            backgroundColor: ['#f85149', '#e8873a', '#bc8cff', '#58a6ff', '#3fb950', '#d29922'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { grid: { color: '#30363d' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        }
+    }
+});
+
+// 5. Revenue Share Chart
+new Chart(document.getElementById('revenueShareChart'), {
+    type: 'bar',
+    data: {
+        labels: ['食材供应链', '外卖及配送', '营销及本地生活', '数字化SaaS', '合规与配套', '支付金融'],
+        datasets: [{
+            label: '占餐饮收入比（%）',
+            data: [27.3, 6.4, 3.5, 1.4, 1.2, 0.9],
+            backgroundColor: ['#f85149', '#e8873a', '#bc8cff', '#58a6ff', '#3fb950', '#d29922'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { grid: { color: '#30363d' }, ticks: { font: { size: 11 }, callback: v => v + '%' } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        }
+    }
+});
+
+// 6. Trend Chart
+new Chart(document.getElementById('trendChart'), {
+    type: 'bar',
+    data: {
+        labels: ['食材供应链', '外卖及配送', '营销及本地生活', '数字化SaaS', '合规与配套', '支付金融'],
+        datasets: [
+            {
+                label: '2025年',
+                data: [350, 82, 45, 18, 15, 12],
+                backgroundColor: '#58a6ff',
+                borderRadius: 4
+            },
+            {
+                label: '2026年（预测）',
+                data: [375, 80, 55, 22, 18, 11],
+                backgroundColor: '#bc8cff',
+                borderRadius: 4
+            },
+            {
+                label: '2027年（预测）',
+                data: [400, 78, 65, 26, 21, 10],
+                backgroundColor: '#f85149',
+                borderRadius: 4
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'top', labels: { font: { size: 12 } } }
+        },
+        scales: {
+            y: { grid: { color: '#30363d' }, ticks: { font: { size: 11 } }, title: { display: true, text: '支出（亿元）' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
